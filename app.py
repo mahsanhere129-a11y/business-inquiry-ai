@@ -4,7 +4,7 @@ import requests
 from bs4 import BeautifulSoup
 import urllib.parse
 
-# 1. PREMIUM LIGHT THEME UX DEFINITION (Apple / Stripe Inspired)
+# 1. WORLD-CLASS ENTERPRISE UX (Premium Light Theme Aesthetic)
 st.set_page_config(page_title="Business Inquiry AI", page_icon="🏢", layout="centered")
 
 st.markdown("""
@@ -15,6 +15,14 @@ st.markdown("""
         background-color: #FAFBFD; 
         color: #1E2532; 
         font-family: 'Inter', sans-serif; 
+    }
+    h1 {
+        font-weight: 700;
+        letter-spacing: -0.03em;
+        background: linear-gradient(135deg, #3B5EFF 0%, #36D6FF 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin-bottom: 5px;
     }
     .stTextInput>div>div>input { 
         background-color: #FFFFFF; 
@@ -42,8 +50,7 @@ st.markdown("""
         box-shadow: 0 6px 20px rgba(59,94,255,0.35);
     }
     .glass-panel { 
-        background: rgba(255, 255, 255, 0.85); 
-        backdrop-filter: blur(12px);
+        background: rgba(255, 255, 255, 0.9); 
         border: 1px solid rgba(226,232,240,0.8); 
         padding: 30px; 
         border-radius: 24px;
@@ -53,9 +60,10 @@ st.markdown("""
     .matrix-title {
         color: #1E2532;
         font-weight: 700;
-        margin-top: 0;
         margin-bottom: 20px;
         font-size: 20px;
+        border-bottom: 1px solid #E2E8F0;
+        padding-bottom: 10px;
     }
     .matrix-line {
         color: #667085;
@@ -69,48 +77,45 @@ st.markdown("""
     .maps-btn {
         display: block;
         text-align: center;
-        background-color: #FAFBFD;
-        color: #3B5EFF !important;
-        border: 1px solid #E2E8F0;
-        padding: 12px;
+        background-color: #3B5EFF;
+        color: #FFFFFF !important;
+        padding: 14px;
         border-radius: 12px;
         font-weight: 600;
         text-decoration: none;
-        margin-top: 20px;
-        transition: 0.2s;
+        margin-top: 25px;
+        box-shadow: 0 4px 12px rgba(59,94,255,0.2);
     }
     .maps-btn:hover {
-        background-color: #F4F6FA;
-        border-color: #3B5EFF;
+        background-color: #2A4ECC;
     }
     </style>
 """, unsafe_allow_html=True)
 
-st.title("🏢 Business Inquiry AI")
+st.title("Business Inquiry AI")
 st.caption("Discover verified business intelligence in seconds.")
 
-# Search Input Component
-user_input = st.text_input("Search Coordinates:", placeholder="Search by business name, phone number, address, website...")
+# Premium Search Input
+user_input = st.text_input("Enterprise Search Entry:", placeholder="Search by business name, phone number, address, website...")
 
-# 2. PERMANENT ENGINE BYPASS LAYER (Infinite Scraping, No 429 Errors)
+# Infinite Search Layer (No 429 Errors)
 def proxy_web_fetch(query):
     try:
         url = f"https://duckduckgo.com{urllib.parse.quote(query)}"
-        res = requests.get(url, headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"}, timeout=8)
+        res = requests.get(url, headers={"User-Agent": "Mozilla/5.0"}, timeout=8)
         soup = BeautifulSoup(res.text, "html.parser")
         return "\n".join([tag.text for tag in soup.find_all('a', class_='result__snippet')[:5]])
     except:
         return ""
 
-# Action Execution Block
 if st.button("Extract & Map Storefront"):
     if user_input:
         with st.spinner("Analyzing queries and matching corporate nodes..."):
             try:
-                # Fetch raw internet text without Google Grounding penalties
+                # Raw text fetch
                 scraped_context = proxy_web_fetch(user_input)
                 
-                # Link your Streamlit Secrets Key
+                # Model Trigger
                 genai.configure(api_key=st.secrets["GEMINI_API_KEY"])
                 model = genai.GenerativeModel(model_name="gemini-1.5-flash")
                 
@@ -118,7 +123,7 @@ if st.button("Extract & Map Storefront"):
                 You are Business Inquiry AI. Analyze this background data dump: {scraped_context}
                 And this user input: {user_input}
                 
-                Isolate the true corporate details. If fields are absent or masked behind private LLC walls, fallback exactly to "🔒 Corporate LLC Layer" or "—".
+                Isolate corporate data. If fields are absent or masked behind private LLC walls, use "🔒 Corporate LLC Layer" or "—".
                 Output your answer strictly using this clean key matrix layout:
                 NAME: [Clean Corporate Name]
                 ADDRESS: [Clean Storefront Physical Address]
@@ -129,7 +134,6 @@ if st.button("Extract & Map Storefront"):
                 response = model.generate_content(structural_prompt)
                 lines = response.text.strip().split('\n')
                 
-                # Data Dictionary Matrix Parsing
                 data = {"NAME": "—", "ADDRESS": "—", "EMAIL": "—", "OWNER": "—"}
                 for line in lines:
                     if "NAME:" in line: data["NAME"] = line.replace("NAME:", "").strip()
@@ -137,10 +141,9 @@ if st.button("Extract & Map Storefront"):
                     if "EMAIL:" in line: data["EMAIL"] = line.replace("EMAIL:", "").strip()
                     if "OWNER:" in line: data["OWNER"] = line.replace("OWNER:", "").strip()
                 
-                # 3. CONSTRUCT DIRECT STREET VIEW INTENT SHORTCUT
                 geo_url = f"https://google.com{urllib.parse.quote(data['ADDRESS'])}"
                 
-                # Render Premium Light Glass UI Panel Output
+                # Render Premium Light Glass UI Panel
                 st.markdown(f"""
                 <div class="glass-panel">
                     <div class="matrix-title">◽ Verified Location Matrix</div>
@@ -156,4 +159,3 @@ if st.button("Extract & Map Storefront"):
                 st.error(f"Engine Exception: {e}")
     else:
         st.warning("Please insert valid baseline clues or link coordinates.")
-
